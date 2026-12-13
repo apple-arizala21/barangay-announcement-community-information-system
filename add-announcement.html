@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Barangay Tayamaan | Add Announcement</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="image/logo.png" alt="Barangay Logo">
+
+            <div>
+                <h2>BARANGAY</h2>
+                <p>TAYAAMAAN</p>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav-menu">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="dashboard.html">Dashboard</a>
+            <a href="announcement.html">Announcements</a>
+            <a href="add-announcement.html" class="active">
+                Add Announcement
+            </a>
+            <a href="complaints.html">Complaints</a>
+            <a href="household.html">Households</a>
+            <a href="community.html">Community</a>
+            <a href="about.html">About Barangay</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html">Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Add Announcement</h1>
+                <p>Create and publish barangay announcements.</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-icon">A</div>
+
+                <div>
+                    <h4>Administrator</h4>
+                    <span>Barangay Official</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <!-- PAGE TITLE -->
+            <div class="page-title">
+                <div>
+                    <h2>Create New Announcement</h2>
+                    <p>Fill in the details below to inform barangay residents.</p>
+                </div>
+
+                <a href="announcement.html" class="back-button">
+                    Back to Announcements
+                </a>
+            </div>
+
+
+            <!-- ANNOUNCEMENT FORM -->
+            <div class="form-container">
+
+                <div class="form-heading">
+                    <h3>Announcement Information</h3>
+                    <p>Provide complete and accurate information.</p>
+                </div>
+
+                <form id="announcementForm">
+
+                    <!-- TITLE -->
+                    <div class="form-group">
+                        <label for="title">
+                            Announcement Title
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Enter announcement title"
+                            required
+                        >
+                    </div>
+
+
+                    <!-- CATEGORY AND DATE -->
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="category">
+                                Announcement Category
+                                <span>*</span>
+                            </label>
+
+                            <select id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="General Announcement">General Announcement</option>
+                                <option value="Community Event">Community Event</option>
+                                <option value="Health and Safety">Health and Safety</option>
+                                <option value="Public Service">Public Service</option>
+                                <option value="Meeting">Meeting</option>
+                                <option value="Emergency Notice">Emergency Notice</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="date">
+                                Publication Date
+                                <span>*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date"
+                                name="date"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- TARGET AUDIENCE -->
+                    <div class="form-group">
+                        <label for="audience">
+                            Target Audience
+                            <span>*</span>
+                        </label>
+
+                        <select id="audience" name="audience" required>
+                            <option value="">Select Target Audience</option>
+                            <option value="All Residents">All Residents</option>
+                            <option value="Youth">Youth</option>
+                            <option value="Senior Citizens">Senior Citizens</option>
+                            <option value="Parents">Parents</option>
+                            <option value="Barangay Officials">Barangay Officials</option>
+                        </select>
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group">
+                        <label for="description">
+                            Announcement Description
+                            <span>*</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="7"
+                            placeholder="Write the complete announcement details here..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <!-- IMAGE UPLOAD -->
+                    <div class="form-group">
+                        <label for="image">
+                            Attach Image (Optional)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept="image/*"
+                        >
+
+                        <small>
+                            You may upload an image related to the announcement.
+                        </small>
+                    </div>
+
+
+                    <!-- FORM BUTTONS -->
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            class="clear-button"
+                        >
+                            Clear Form
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="publish-button"
+                        >
+                            Publish Announcement
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 Barangay Tayamaan. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        document.getElementById("announcementForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const title = document.getElementById("title").value;
+                const category = document.getElementById("category").value;
+                const date = document.getElementById("date").value;
+                const audience = document.getElementById("audience").value;
+                const description = document.getElementById("description").value;
+
+                if (!title || !category || !date || !audience || !description) {
+                    alert("Please complete all required fields.");
+                    return;
+                }
+
+                alert(
+                    "Announcement details completed!\n\n" +
+                    "Title: " + title +
+                    "\nCategory: " + category +
+                    "\nDate: " + date +
+                    "\nAudience: " + audience +
+                    "\n\nDatabase connection is not yet available."
+                );
+
+            });
+
+    </script>
+
+</body>
+</html>

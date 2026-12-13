@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Barangay Tayamaan | Complaints</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="image/logo.png" alt="Barangay Logo">
+
+            <div>
+                <h2>BARANGAY</h2>
+                <p>TAYAAMAAN</p>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav-menu">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="dashboard.html">Dashboard</a>
+            <a href="announcement.html">Announcements</a>
+            <a href="add-announcement.html">Add Announcement</a>
+            <a href="complaints.html" class="active">Complaints</a>
+            <a href="household.html">Households</a>
+            <a href="community.html">Community</a>
+            <a href="about.html">About Barangay</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html">Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Complaints Management</h1>
+                <p>Manage and monitor residents' complaints.</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-icon">A</div>
+
+                <div>
+                    <h4>Administrator</h4>
+                    <span>Barangay Official</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <!-- PAGE TITLE -->
+            <div class="page-title">
+
+                <div>
+                    <h2>Complaint Records</h2>
+                    <p>View and manage submitted complaints.</p>
+                </div>
+
+                <a href="submit-complaints.html" class="add-button">
+                    + Submit Complaint
+                </a>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-cards">
+
+                <div class="summary-card">
+                    <div class="card-icon">T</div>
+                    <div>
+                        <p>Total Complaints</p>
+                        <h2>25</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">P</div>
+                    <div>
+                        <p>Pending</p>
+                        <h2>10</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">I</div>
+                    <div>
+                        <p>In Progress</p>
+                        <h2>8</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">R</div>
+                    <div>
+                        <p>Resolved</p>
+                        <h2>7</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- COMPLAINT TABLE -->
+            <div class="table-container">
+
+                <div class="table-header">
+
+                    <div>
+                        <h3>List of Complaints</h3>
+                        <p>Registered complaints from residents</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search complaint..."
+                        onkeyup="searchComplaint()"
+                    >
+
+                </div>
+
+
+                <!-- FILTER -->
+                <div class="filter-container">
+
+                    <label for="statusFilter">Filter by Status:</label>
+
+                    <select id="statusFilter" onchange="filterComplaint()">
+                        <option value="all">All Complaints</option>
+                        <option value="pending">Pending</option>
+                        <option value="in progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="complaintTable">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Complaint ID</th>
+                                <th>Complainant</th>
+                                <th>Complaint Type</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>1</td>
+                                <td>CP-001</td>
+                                <td>Juan Dela Cruz</td>
+                                <td>Noise Complaint</td>
+                                <td>December 08, 2026</td>
+                                <td>
+                                    <span class="status pending">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="view-btn"
+                                        onclick="viewComplaint('CP-001')">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>CP-002</td>
+                                <td>Maria Santos</td>
+                                <td>Waste Disposal</td>
+                                <td>December 09, 2026</td>
+                                <td>
+                                    <span class="status progress">In Progress</span>
+                                </td>
+                                <td>
+                                    <button class="view-btn"
+                                        onclick="viewComplaint('CP-002')">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>CP-003</td>
+                                <td>Pedro Reyes</td>
+                                <td>Road Problem</td>
+                                <td>December 10, 2026</td>
+                                <td>
+                                    <span class="status resolved">Resolved</span>
+                                </td>
+                                <td>
+                                    <button class="view-btn"
+                                        onclick="viewComplaint('CP-003')">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td>CP-004</td>
+                                <td>Ana Garcia</td>
+                                <td>Animal Concern</td>
+                                <td>December 11, 2026</td>
+                                <td>
+                                    <span class="status pending">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="view-btn"
+                                        onclick="viewComplaint('CP-004')">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <p id="noResults" class="no-results">
+                        No complaints found.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 Barangay Tayamaan. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function searchComplaint() {
+            filterComplaint();
+        }
+
+        function filterComplaint() {
+
+            let search = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            let status = document
+                .getElementById("statusFilter")
+                .value.toLowerCase();
+
+            let table = document.getElementById("complaintTable");
+            let rows = table.getElementsByTagName("tbody")[0]
+                .getElementsByTagName("tr");
+
+            let visibleCount = 0;
+
+            for (let i = 0; i < rows.length; i++) {
+
+                let text = rows[i].textContent.toLowerCase();
+
+                let complaintStatus = rows[i]
+                    .querySelector(".status")
+                    .textContent.toLowerCase();
+
+                let matchesSearch = text.includes(search);
+
+                let matchesStatus =
+                    status === "all" || complaintStatus === status;
+
+                if (matchesSearch && matchesStatus) {
+                    rows[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    rows[i].style.display = "none";
+                }
+
+            }
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+        function viewComplaint(id) {
+            alert("Complaint ID: " + id +
+                "\nComplaint details will be available soon.");
+        }
+
+    </script>
+
+</body>
+</html>

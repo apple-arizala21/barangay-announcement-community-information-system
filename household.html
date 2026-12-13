@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Barangay Tayamaan | Households</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="image/logo.png" alt="Barangay Logo">
+
+            <div>
+                <h2>BARANGAY</h2>
+                <p>TAYAAMAAN</p>
+            </div>
+        </div>
+
+        <div class="nav-menu">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="announcement.html">Announcements</a>
+
+            <a href="add-announcement.html">Add Announcement</a>
+
+            <a href="complaints.html">Complaints</a>
+
+            <a href="household.html" class="active">Households</a>
+
+            <a href="community.html">Community</a>
+
+            <a href="about.html">About Barangay</a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Household Management</h1>
+                <p>Manage and monitor household information.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-icon">A</div>
+
+                <div>
+                    <h4>Administrator</h4>
+                    <span>Barangay Official</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <!-- PAGE TITLE -->
+            <div class="page-title">
+                <div>
+                    <h2>Household Records</h2>
+                    <p>View and manage registered households.</p>
+                </div>
+
+                <button class="add-button" onclick="showAddMessage()">
+                    + Add Household
+                </button>
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-cards">
+
+                <div class="summary-card">
+                    <div class="card-icon">H</div>
+                    <div>
+                        <p>Total Households</p>
+                        <h2>250</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">R</div>
+                    <div>
+                        <p>Total Residents</p>
+                        <h2>1,250</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">N</div>
+                    <div>
+                        <p>New Households</p>
+                        <h2>15</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- HOUSEHOLD TABLE -->
+            <div class="table-container">
+
+                <div class="table-header">
+
+                    <div>
+                        <h3>Household List</h3>
+                        <p>List of registered households</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search household..."
+                        onkeyup="searchHousehold()"
+                    >
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="householdTable">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Household ID</th>
+                                <th>Household Head</th>
+                                <th>Address</th>
+                                <th>Members</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>1</td>
+                                <td>HH-001</td>
+                                <td>Juan Dela Cruz</td>
+                                <td>Brgy. Tayamaan</td>
+                                <td>5</td>
+                                <td><span class="status active-status">Active</span></td>
+                                <td>
+                                    <button class="view-btn" onclick="viewHousehold('HH-001')">View</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>HH-002</td>
+                                <td>Pedro Santos</td>
+                                <td>Brgy. Tayamaan</td>
+                                <td>4</td>
+                                <td><span class="status active-status">Active</span></td>
+                                <td>
+                                    <button class="view-btn" onclick="viewHousehold('HH-002')">View</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>HH-003</td>
+                                <td>Maria Reyes</td>
+                                <td>Brgy. Tayamaan</td>
+                                <td>3</td>
+                                <td><span class="status inactive-status">Inactive</span></td>
+                                <td>
+                                    <button class="view-btn" onclick="viewHousehold('HH-003')">View</button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 Barangay Tayamaan. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function searchHousehold() {
+
+            let input = document.getElementById("searchInput");
+            let filter = input.value.toLowerCase();
+
+            let table = document.getElementById("householdTable");
+            let rows = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+
+                let text = rows[i].textContent.toLowerCase();
+
+                rows[i].style.display =
+                    text.includes(filter) ? "" : "none";
+
+            }
+
+        }
+
+        function showAddMessage() {
+            alert("Add Household feature will be available soon.");
+        }
+
+        function viewHousehold(id) {
+            alert("Viewing Household: " + id);
+        }
+
+    </script>
+
+</body>
+</html>
